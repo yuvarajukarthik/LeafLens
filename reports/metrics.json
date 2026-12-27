@@ -1,0 +1,358 @@
+{
+  "accuracy": 0.9938461538461538,
+  "macro_f1": 0.9775641025641026,
+  "macro_precision": 0.9692307692307692,
+  "macro_recall": 0.9938461538461538,
+  "top3_accuracy": 1.0,
+  "num_test_images": 325,
+  "class_names": [
+    "alovera",
+    "bamboo",
+    "damask_rose",
+    "echeveria_flower",
+    "geranium",
+    "gold_croton",
+    "hibiscus",
+    "indian_borage",
+    "insulin_plant",
+    "mirabilis_jalapa",
+    "rain_lily",
+    "song_of_india_draceana_reflexa",
+    "zinnia_elegans"
+  ],
+  "per_class": [
+    {
+      "label": "alovera",
+      "display_name": "Alovera",
+      "precision": 1.0,
+      "recall": 0.92,
+      "f1": 0.9583333333333334,
+      "support": 25
+    },
+    {
+      "label": "bamboo",
+      "display_name": "Bamboo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    },
+    {
+      "label": "damask_rose",
+      "display_name": "Damask Rose",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 61
+    },
+    {
+      "label": "echeveria_flower",
+      "display_name": "Echeveria Flower",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 48
+    },
+    {
+      "label": "geranium",
+      "display_name": "Geranium",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 16
+    },
+    {
+      "label": "gold_croton",
+      "display_name": "Gold Croton",
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "support": 3
+    },
+    {
+      "label": "hibiscus",
+      "display_name": "Hibiscus",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    {
+      "label": "indian_borage",
+      "display_name": "Indian Borage",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    {
+      "label": "insulin_plant",
+      "display_name": "Insulin Plant",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 9
+    },
+    {
+      "label": "mirabilis_jalapa",
+      "display_name": "Mirabilis Jalapa",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    {
+      "label": "rain_lily",
+      "display_name": "Rain Lily",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 43
+    },
+    {
+      "label": "song_of_india_draceana_reflexa",
+      "display_name": "Song Of India Draceana Reflexa",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    {
+      "label": "zinnia_elegans",
+      "display_name": "Zinnia Elegans",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 26
+    }
+  ],
+  "confusion_matrix": [
+    [
+      23,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      61,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      45,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      43,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      26
+    ]
+  ],
+  "threshold": 0.6,
+  "confidence": {
+    "lowest_when_correct": 0.4915,
+    "p5_when_correct": 0.9198,
+    "highest_when_wrong": 0.4691,
+    "correct_but_below_threshold": 3,
+    "wrong_but_above_threshold": 0
+  },
+  "misclassified": [
+    {
+      "file": "train_4262.jpg",
+      "true": "alovera",
+      "predicted": "gold_croton",
+      "confidence": 0.3882,
+      "shown_to_user_as": "not sure"
+    },
+    {
+      "file": "train_870.jpg",
+      "true": "alovera",
+      "predicted": "gold_croton",
+      "confidence": 0.4691,
+      "shown_to_user_as": "not sure"
+    }
+  ],
+  "model": "both",
+  "run_id": "yolo-20261224-124101-88af",
+  "demo": false,
+  "created_at": "2026-12-24T09:45:18+00:00",
+  "images": [
+    "confusion_matrix.png",
+    "per_class_recall.png"
+  ]
+}

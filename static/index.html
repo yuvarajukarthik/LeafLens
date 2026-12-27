@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LeafLens · Botanical Intelligence</title>
+  <meta name="description" content="LeafLens identifies ornamental plant species from a single photo." />
+  <meta name="theme-color" content="#060d0a" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    // Apply the saved theme before the page paints (dark is the default).
+    (function () {
+      var saved = localStorage.getItem("leaflens-theme");
+      document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
+      // Visual quality tier (refined by js/perf.js once the page runs).
+      document.documentElement.dataset.perf = localStorage.getItem("leaflens-perf") === "lite" ? "lite" : "rich";
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Ambient background: aurora light, lab grid, film grain, pollen particles -->
+  <div class="ambient" aria-hidden="true">
+    <div class="aurora aurora--1"></div>
+    <div class="aurora aurora--2"></div>
+    <div class="aurora aurora--3"></div>
+    <div class="lab-grid"></div>
+    <canvas id="pollen"></canvas>
+    <div class="grain"></div>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Reusable SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="g-petal" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="172">
+        <stop offset="0.1" stop-color="#1a0c16" stop-opacity="0.6" />
+        <stop offset="0.5" stop-color="#1a0c16" stop-opacity="0.08" />
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0.28" />
+      </radialGradient>
+      <linearGradient id="g-leaf" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d4f7b4" />
+        <stop offset="0.45" stop-color="#5fae6a" />
+        <stop offset="1" stop-color="#174b31" />
+      </linearGradient>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f3e2b5" />
+        <stop offset="0.5" stop-color="#d4b06a" />
+        <stop offset="1" stop-color="#9b7637" />
+      </linearGradient>
+      <linearGradient id="g-vine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="var(--vine-start)" />
+        <stop offset="1" stop-color="var(--vine-end)" />
+      </linearGradient>
+      <symbol id="leaf-shape" viewBox="0 0 100 100">
+        <path d="M50 4C22 26 14 58 26 84c6 12 16 12 24 12s18 0 24-12C86 58 78 26 50 4Z" fill="currentColor" />
+        <path d="M50 18v76M50 44l-14-10M50 58l16-12M50 72l-18-12M50 84l14-9" stroke="var(--leaf-vein)" stroke-width="2.5" stroke-linecap="round" fill="none" />
+      </symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></g></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></g></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M12 7c-3 2-4 5-3 8 1 2 5 2 6 0 1-3 0-6-3-8Z"/></g></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></g></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 21V5M9 7h6"/></g></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></g></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></g></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6" cy="11" rx="1.8" ry="2.4"/><ellipse cx="10" cy="6.6" rx="1.8" ry="2.5"/><ellipse cx="14.4" cy="6.6" rx="1.8" ry="2.5"/><ellipse cx="18.2" cy="11" rx="1.8" ry="2.4"/><path d="M12 11.5c-2.6 0-5 3-5 5.2 0 1.6 1.2 2.3 2.5 2.3 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.3 0 2.5-.7 2.5-2.3 0-2.2-2.4-5.2-5-5.2Z"/></g></symbol>
+      <symbol id="i-child" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 14.5c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5M9 10.2h.01M15 10.2h.01M12 3.5c1.6.6 1.8 2.3.4 3"/></g></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 4 9 5-9 5-9-5 9-5Z"/><path d="m3 14 9 5 9-5"/></g></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="#/scan" aria-label="LeafLens home">
+      <span class="brand__mark"><svg viewBox="0 0 100 100"><use href="#leaf-shape" /></svg></span>
+      <span class="brand__text">
+        <span class="brand__name">LeafLens</span>
+        <span class="brand__sub">Botanical Intelligence</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <span class="nav__indicator" aria-hidden="true"></span>
+      <a class="nav__link" href="#/scan" data-route="scan"><svg><use href="#i-scan" /></svg><span>Scan</span></a>
+      <a class="nav__link" href="#/history" data-route="history"><svg><use href="#i-grid" /></svg><span>My Scans</span></a>
+      <a class="nav__link" href="#/library" data-route="library"><svg><use href="#i-book" /></svg><span>Library</span></a>
+      <a class="nav__link" href="#/insights" data-route="insights"><svg><use href="#i-chart" /></svg><span>Insights</span></a>
+      <a class="nav__link" href="#/about" data-route="about"><svg><use href="#i-info" /></svg><span>About</span></a>
+    </nav>
+    <div class="topbar__right">
+      <span class="status-chip" id="status-chip" title="Model status">
+        <span class="status-chip__dot"></span><span id="status-text">Connecting</span>
+      </span>
+      <button class="perf-btn" id="perf-toggle" type="button" aria-label="Change visual quality"><svg><use href="#i-bolt" /></svg><span>Auto</span></button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between dark and light">
+        <svg class="theme-toggle__moon"><use href="#i-moon" /></svg>
+        <svg class="theme-toggle__sun"><use href="#i-sun" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="ribbon ribbon--demo" id="demo-banner" hidden role="status">
+    <span class="ribbon__dot"></span>
+    <strong>Demo mode</strong><span>No trained model yet, so every result is a <em>sample</em>, not a real identification.</span>
+  </div>
+  <div class="ribbon ribbon--error" id="offline-banner" hidden role="alert">
+    <span class="ribbon__dot"></span>
+    <strong>Offline</strong><span>Can't reach the LeafLens server. Start it with <code>python -m src.api.main</code></span>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <!-- ================================ SCAN ================================ -->
+    <section class="view view-scan" id="view-scan" data-view="scan" data-state="idle">
+      <div class="scan-hero">
+        <div class="scan-hero__copy reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span>Ornamental species recognition</p>
+          <h1 class="display">Know every plant<br /><em>at a glance.</em></h1>
+          <p class="lead">Show LeafLens a single photo. A neural network trained on our ornamental plant collection names the species in about a second, along with its care tips.</p>
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="hero-stat__value" id="stat-species">–</span><span class="hero-stat__label">Species known</span></div>
+            <div class="hero-stat"><span class="hero-stat__value"><span id="stat-speed">&lt;1</span><small>s</small></span><span class="hero-stat__label">Per photo</span></div>
+            <div class="hero-stat"><span class="hero-stat__value">Top&nbsp;3</span><span class="hero-stat__label">Ranked guesses</span></div>
+          </div>
+          <ul class="hero-points">
+            <li><svg><use href="#i-bolt" /></svg>Runs on an ordinary laptop CPU</li>
+            <li><svg><use href="#i-shield" /></svg>Says "not sure" instead of guessing</li>
+            <li><svg><use href="#i-layers" /></svg>EfficientNet &amp; YOLOv8 models</li>
+          </ul>
+        </div>
+
+        <div class="console reveal" id="console">
+          <!-- Idle: drop zone instrument -->
+          <div class="dropzone glass" id="dropzone" tabindex="0" role="button" aria-label="Drop a plant photo here, or press Enter to choose one" data-tilt>
+            <span class="bracket bracket--tl"></span><span class="bracket bracket--tr"></span><span class="bracket bracket--bl"></span><span class="bracket bracket--br"></span>
+            <div class="console__bar">
+              <span class="mono" id="bloom-name">One petal per plant</span>
+              <span class="mono console__live"><span class="live-dot"></span>READY</span>
+            </div>
+            <div class="specimen-art" aria-hidden="true">
+              <!-- Each moving part is its own layer: the GPU rotates it, nothing repaints. -->
+              <svg class="sa-layer sa-ticks" viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" class="reticle__ticks" /></svg>
+              <svg class="sa-layer sa-arc" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" class="reticle__arc" /></svg>
+              <div class="sa-layer sa-bloom">
+                <svg id="bloom" viewBox="0 0 400 400">
+                  <g id="bloom-petals"></g><!-- filled by bloom.js, one petal per species -->
+                  <circle cx="200" cy="200" r="27" class="bloom__heart" />
+                  <circle cx="200" cy="200" r="19" class="bloom__pollen" />
+                  <circle cx="200" cy="200" r="10" class="bloom__pollen" />
+                </svg>
+              </div>
+            </div>
+            <h2 class="dropzone__title">Drop a plant photo here</h2>
+            <p class="dropzone__hint">JPG, PNG, WEBP or iPhone HEIC · or paste with <kbd>⌘</kbd><kbd>V</kbd></p>
+            <div class="dropzone__actions">
+              <button class="btn btn--primary btn--lg" id="btn-upload" type="button" data-magnetic><svg><use href="#i-upload" /></svg>Upload photo<kbd class="btn__kbd">U</kbd></button>
+              <button class="btn btn--glass btn--lg" id="btn-webcam" type="button" data-magnetic><svg><use href="#i-camera" /></svg>Use webcam<kbd class="btn__kbd">C</kbd></button>
+            </div>
+            <input type="file" id="file-input" accept="image/*,.heic,.heif" hidden />
+          </div>
+
+          <!-- Webcam -->
+          <div class="webcam glass" id="webcam" hidden>
+            <div class="console__bar"><span class="mono">LIVE CAMERA</span><span class="mono console__live"><span class="live-dot live-dot--rec"></span>LIVE</span></div>
+            <div class="webcam__frame">
+              <video id="webcam-video" autoplay playsinline muted></video>
+              <span class="bracket bracket--tl"></span><span class="bracket bracket--tr"></span><span class="bracket bracket--bl"></span><span class="bracket bracket--br"></span>
+              <div class="webcam__cross" aria-hidden="true"></div>
+            </div>
+            <p class="webcam__hint">Fit the whole plant inside the frame, in good light</p>
+            <div class="webcam__actions">
+              <button class="btn btn--primary btn--lg" id="btn-capture" type="button" data-magnetic><svg><use href="#i-camera" /></svg>Take photo</button>
+              <button class="btn btn--glass btn--lg" id="btn-webcam-cancel" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analysis: scanning + result -->
+      <div class="analysis" id="result" hidden>
+        <div class="analysis__head">
+          <button class="btn btn--glass btn--sm" type="button" id="btn-back"><svg style="transform:rotate(180deg)"><use href="#i-arrow" /></svg>New scan</button>
+          <span class="mono analysis__id" id="analysis-id"></span>
+        </div>
+        <div class="analysis__grid">
+          <div class="specimen glass">
+            <div class="specimen__photo" id="specimen-photo">
+              <img id="preview-img" alt="Your plant photo" />
+              <canvas class="heatmap" id="heatmap" aria-hidden="true"></canvas>
+              <div class="hud" aria-hidden="true">
+                <span class="bracket bracket--tl"></span><span class="bracket bracket--tr"></span><span class="bracket bracket--bl"></span><span class="bracket bracket--br"></span>
+                <span class="hud__grid"></span>
+                <span class="hud__beam"></span>
+                <span class="hud__reticle"></span>
+                <div class="hud__points" id="hud-points"></div>
+              </div>
+            </div>
+            <div class="specimen__meta mono" id="specimen-meta"></div>
+            <div class="heatmap-panel" id="heatmap-panel"></div>
+          </div>
+          <div class="analysis__side">
+            <div class="pipeline glass" id="pipeline">
+              <div class="console__bar"><span class="mono">ANALYSIS PIPELINE</span><span class="mono console__live" id="pipeline-state"><span class="live-dot"></span>RUNNING</span></div>
+              <ol class="pipeline__steps" id="pipeline-steps"></ol>
+            </div>
+            <div class="passport-slot" id="passport-slot" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================ HISTORY ================================ -->
+    <section class="view" id="view-history" data-view="history" hidden>
+      <div class="view-head reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line"></span>Saved on this device</p>
+          <h1 class="display display--md">My Scans</h1>
+          <p class="lead">Your ten most recent specimens.</p>
+        </div>
+        <button class="btn btn--glass" id="btn-clear-history" type="button" hidden>Clear all</button>
+      </div>
+      <div class="scan-grid" id="history-grid"></div>
+    </section>
+
+    <!-- ================================ LIBRARY ================================ -->
+    <section class="view" id="view-library" data-view="library" hidden>
+      <div class="view-head reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line"></span>The collection</p>
+          <h1 class="display display--md">Plant Library</h1>
+          <p class="lead">Every species LeafLens can recognise. Select a card for its full profile.</p>
+        </div>
+      </div>
+      <div class="library-tools reveal">
+        <label class="search glass">
+          <svg><use href="#i-search" /></svg>
+          <input type="search" id="library-search" placeholder="Search by name or scientific name" autocomplete="off" aria-label="Search plants" />
+          <kbd class="search__kbd">⌘K</kbd>
+        </label>
+        <div class="segmented" id="library-filter" role="tablist" aria-label="Filter species">
+          <button type="button" role="tab" class="is-active" data-filter="all">All <span id="count-all"></span></button>
+          <button type="button" role="tab" data-filter="verified">Checked</button>
+          <button type="button" role="tab" data-filter="draft">Needs info</button>
+        </div>
+      </div>
+      <p class="library-count mono" id="library-count"></p>
+      <div class="library-grid" id="library-grid"></div>
+    </section>
+
+    <!-- ================================ INSIGHTS ================================ -->
+    <section class="view" id="view-insights" data-view="insights" hidden>
+      <div class="view-head reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line"></span>Model performance</p>
+          <h1 class="display display--md">Model Insights</h1>
+          <p class="lead">How the model does on test photos it never saw while learning.</p>
+        </div>
+      </div>
+      <div id="insights-body"></div>
+    </section>
+
+    <!-- ================================ ABOUT ================================ -->
+    <section class="view" id="view-about" data-view="about" hidden>
+      <div class="about-hero glass reveal">
+        <span class="bracket bracket--tl"></span><span class="bracket bracket--tr"></span><span class="bracket bracket--bl"></span><span class="bracket bracket--br"></span>
+        <svg class="about-hero__bloom" viewBox="0 0 400 400" aria-hidden="true"><use href="#bloom-petals" /><circle cx="200" cy="200" r="27" class="bloom__heart" /><circle cx="200" cy="200" r="19" class="bloom__pollen" /><circle cx="200" cy="200" r="10" class="bloom__pollen" /></svg>
+        <p class="eyebrow"><span class="eyebrow__line"></span>REVA University · RIO programme</p>
+        <h1 class="display display--md">Vision-Based Classification of Diverse Ornamental Plant Species</h1>
+        <p class="lead">LeafLens uses deep learning to recognise ornamental plants from a single photo and pairs each match with simple care guidance.</p>
+      </div>
+
+      <h2 class="section-title reveal"><span class="mono">01</span>How it works</h2>
+      <div class="flow reveal">
+        <svg class="flow__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 H1000" /></svg>
+        <ol class="flow__steps">
+          <li class="flow__step glass" data-tilt><span class="flow__num mono">01</span><span class="flow__icon"><svg><use href="#i-camera" /></svg></span><h3>Capture</h3><p>Upload a photo or use your webcam.</p></li>
+          <li class="flow__step glass" data-tilt><span class="flow__num mono">02</span><span class="flow__icon"><svg><use href="#i-scan" /></svg></span><h3>Prepare</h3><p>OpenCV corrects the colours and resizes the photo, exactly as in training.</p></li>
+          <li class="flow__step glass" data-tilt><span class="flow__num mono">03</span><span class="flow__icon"><svg><use href="#i-layers" /></svg></span><h3>Recognise</h3><p>EfficientNet and YOLOv8 each score every plant, and the scores are averaged.</p></li>
+          <li class="flow__step glass" data-tilt><span class="flow__num mono">04</span><span class="flow__icon"><svg><use href="#i-shield" /></svg></span><h3>Report</h3><p>You get the top 3 guesses with care tips, or an honest "not sure".</p></li>
+        </ol>
+      </div>
+
+      <h2 class="section-title reveal"><span class="mono">02</span>Technology</h2>
+      <div class="tech reveal">
+        <span>Python</span><span>TensorFlow · Keras</span><span>Ultralytics YOLOv8</span><span>OpenCV</span><span>FastAPI</span><span>SQLite</span><span>Chart.js</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Library detail drawer -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close></div>
+    <aside class="drawer__panel glass" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="icon-btn drawer__close" type="button" data-close aria-label="Close"><svg><use href="#i-close" /></svg></button>
+      <div id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

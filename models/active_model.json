@@ -1,0 +1,5 @@
+{
+  "backend": "yolo",
+  "run_id": "yolo-20261224-124101-88af",
+  "weights": "models/yolo_best.pt"
+}

@@ -1,0 +1,57 @@
+# LeafLens settings. Paths are relative to the project folder.
+
+paths:
+  raw_dir: data/raw                 # one sub-folder per species
+  processed_dir: data/processed     # train/val/test split is written here
+  cache_dir: data/cache             # resized images cached for fast epochs
+  plant_info: data/plant_info.json  # care tips shown in the app
+  models_dir: models                # best weights + class_names.json
+  reports_dir: reports              # evaluation results (JSON + PNG)
+  experiments_db: experiments.db    # SQLite log of every training run
+
+data:
+  image_extensions: [".jpg", ".jpeg", ".png", ".webp"]
+  split: {train: 0.70, val: 0.15, test: 0.15}
+  seed: 42
+  near_duplicate_max_distance: 4    # dHash bits that may differ (0 = exact)
+  min_images_per_class: 6           # classes with fewer images are skipped
+  imbalance_warning_ratio: 3.0      # warn if biggest class / smallest class > this
+
+preprocess:
+  keras_size: 224
+  yolo_size: 320
+
+augment:                            # applied to the TRAIN split only
+  flip: true
+  rotation: 0.08                    # fraction of a full turn (0.08 ≈ 29°)
+  brightness: 0.2
+  contrast: 0.2
+  zoom: 0.25                        # zooming in teaches close-up views (e.g. single flowers)
+  blur_probability: 0.2             # mild Gaussian blur
+
+keras:
+  backbone: efficientnetb0          # efficientnetb0 | mobilenetv3small | mobilenetv3large
+  pretrained: true                  # use ImageNet weights (downloads once)
+  batch_size: 32
+  epochs_frozen: 6                  # stage 1: only the new head learns
+  epochs_finetune: 24               # stage 2: top of the base model learns too
+  learning_rate: 0.001
+  finetune_learning_rate: 0.0001
+  finetune_layers: 100              # how many top layers to unfreeze
+  dropout: 0.25
+  patience: 7                       # early stop if the validation score stops improving
+
+yolo:
+  weights: yolov8n-cls.pt           # n = nano (fast). s/m are bigger and slower.
+  epochs: 30
+  batch_size: 32
+  patience: 10
+  cache: disk                       # ram | disk | false
+  device: cpu                       # cpu | 0 (first GPU) | mps
+
+api:
+  backend: both                     # both (average, most accurate) | yolo | keras | auto (newest trained model)
+  confidence_threshold: 0.6         # below this the app says "not sure" (see README, section 6)
+  min_image_detail: 8               # blank/black photos (less detail than this) get "not sure"; real photos score 18+
+  top_k: 3
+  max_upload_mb: 10

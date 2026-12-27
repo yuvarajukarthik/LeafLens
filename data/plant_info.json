@@ -1,0 +1,861 @@
+{
+  "_how_to_edit": "One entry per species folder name. The 13 dataset species were checked against the listed sources (university extension services, RHS, ASPCA, Pet Poison Helpline and others). safety levels: safe, caution, toxic, unknown. oxygen levels: lower, medium, higher (typical estimates). Soil percentages must add up to 100. Keep 'sources' up to date if you change an entry. 'color' is the plant's own colour in the app (#rrggbb).",
+  "rose": {
+    "display_name": "Rose",
+    "scientific_name": "Rosa spp. (DRAFT - please verify)",
+    "watering": "DRAFT: Water deeply when the top few cm of soil feel dry.",
+    "sunlight": "DRAFT: Full sun, roughly 6 hours a day.",
+    "notes": "DRAFT sample entry for demo mode. Replace with checked information.",
+    "verified": false
+  },
+  "hibiscus": {
+    "display_name": "Hibiscus",
+    "scientific_name": "Hibiscus rosa-sinensis (tropical hibiscus)",
+    "watering": "Keep the soil relatively moist but not saturated; water until it runs out of the drainage holes.",
+    "sunlight": "A sunny spot with at least 4–5 hours of bright, direct light. Move plants into full sun gradually.",
+    "notes": "Tropical shrub that needs warmth (indoors, keep above about 13 °C / 55 °F) and does not survive frost. Feed during the growing season for continuous flowering.",
+    "sources": [
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/hibiscus"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "unknown",
+        "text": "A close relative is listed as non-toxic, but this exact type is not confirmed."
+      },
+      "children": {
+        "level": "unknown",
+        "text": "The flowers are listed as edible. We could not confirm the leaves and stems."
+      },
+      "sources": [
+        "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hibiscus",
+        "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/"
+      ]
+    },
+    "oxygen": {
+      "level": "higher",
+      "text": "The highest of the plants we found measurements for. Works in bright daylight.",
+      "basis": "measured",
+      "sources": [
+        "https://www.mdpi.com/2223-7747/13/19/2831"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Garden soil",
+          "percent": 34
+        },
+        {
+          "name": "Cocopeat",
+          "percent": 33
+        },
+        {
+          "name": "Vermicompost",
+          "percent": 33
+        }
+      ],
+      "soil_note": "A general mix for potted plants. We found no exact recipe for this one.",
+      "fertilizer": "Feed regularly while it is growing, for more flowers.",
+      "pests": "Aphids, whiteflies, beetles and scale (small brown bumps).",
+      "treatment": "Wash them off with water. If they come back, use insecticidal soap or neem oil.",
+      "sources": [
+        "https://www.ugaoo.com/blogs/gardening-basics/how-to-make-potting-soil",
+        "https://hgic.clemson.edu/factsheet/hibiscus/",
+        "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+        "https://hgic.clemson.edu/factsheet/less-toxic-insecticides/"
+      ]
+    },
+    "color": "#c493d6"
+  },
+  "marigold": {
+    "display_name": "Marigold",
+    "scientific_name": "Tagetes spp. (DRAFT - please verify)",
+    "watering": "DRAFT: Water at the base when the soil is dry.",
+    "sunlight": "DRAFT: Full sun.",
+    "notes": "DRAFT sample entry for demo mode. Replace with checked information.",
+    "verified": false
+  },
+  "jasmine": {
+    "display_name": "Jasmine",
+    "scientific_name": "Jasminum spp. (DRAFT - please verify)",
+    "watering": "DRAFT: Moderate watering; let the topsoil dry a little between waterings.",
+    "sunlight": "DRAFT: Full sun to partial shade.",
+    "notes": "DRAFT sample entry for demo mode. Replace with checked information.",
+    "verified": false
+  },
+  "bougainvillea": {
+    "display_name": "Bougainvillea",
+    "scientific_name": "Bougainvillea spp. (DRAFT - please verify)",
+    "watering": "DRAFT: Water sparingly once established.",
+    "sunlight": "DRAFT: Full sun for the best colour.",
+    "notes": "DRAFT sample entry for demo mode. Replace with checked information.",
+    "verified": false
+  },
+  "money_plant": {
+    "display_name": "Money Plant",
+    "scientific_name": "Epipremnum aureum (DRAFT - please verify)",
+    "watering": "DRAFT: Water when the top of the soil is dry.",
+    "sunlight": "DRAFT: Bright, indirect light.",
+    "notes": "DRAFT sample entry for demo mode. Replace with checked information.",
+    "verified": false
+  },
+  "snake_plant": {
+    "display_name": "Snake Plant",
+    "scientific_name": "Dracaena trifasciata (DRAFT - please verify)",
+    "watering": "DRAFT: Water rarely; let the soil dry out fully.",
+    "sunlight": "DRAFT: Low to bright indirect light.",
+    "notes": "DRAFT sample entry for demo mode. Replace with checked information.",
+    "verified": false
+  },
+  "croton": {
+    "display_name": "Croton",
+    "scientific_name": "Codiaeum variegatum (DRAFT - please verify)",
+    "watering": "DRAFT: Keep soil lightly moist.",
+    "sunlight": "DRAFT: Bright light keeps the leaf colours strong.",
+    "notes": "DRAFT sample entry for demo mode. Replace with checked information.",
+    "verified": false
+  },
+  "damask_rose": {
+    "display_name": "Damask Rose",
+    "scientific_name": "Rosa × damascena",
+    "watering": "Water deeply at the base of the plant during dry weather; avoid wetting the leaves, which raises disease risk.",
+    "sunlight": "Full sun, ideally at least 6 hours of direct sun a day; tolerates partial shade.",
+    "notes": "Very fragrant old rose, used for rose water and rose oil. Grow in fertile, well-drained soil and prune to keep the bush open for good air flow.",
+    "sources": [
+      "https://www.rhs.org.uk/plants/33926/rosa-x-damascena-(d)/details"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "safe",
+        "text": "Roses are listed as non-toxic to dogs and cats. Watch out for the thorns."
+      },
+      "children": {
+        "level": "caution",
+        "text": "The thorns can scratch."
+      },
+      "sources": [
+        "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rose"
+      ]
+    },
+    "oxygen": {
+      "level": "medium",
+      "text": "Makes oxygen in daylight. More light and more leaves mean more oxygen.",
+      "basis": "estimate",
+      "sources": [
+        "https://swyg.nmsu.edu/2002/092802.html"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Garden soil",
+          "percent": 75
+        },
+        {
+          "name": "Vermicompost or old manure",
+          "percent": 25
+        }
+      ],
+      "soil_note": "A planting mix made for roses.",
+      "fertilizer": "Rose fertilizer when new leaves appear, then again after each round of flowers.",
+      "pests": "Aphids, beetles, thrips and spider mites.",
+      "treatment": "Spray aphids off with strong water and pick beetles off by hand. If they come back, use insecticidal soap or neem oil.",
+      "sources": [
+        "https://hgic.clemson.edu/factsheet/growing-roses/",
+        "https://hgic.clemson.edu/factsheet/rose-insects-related-pests/"
+      ]
+    },
+    "color": "#d9506f"
+  },
+  "echeveria_flower": {
+    "display_name": "Echeveria",
+    "scientific_name": "Echeveria spp.",
+    "watering": "Water only when the potting mix has dried out; never leave it standing in water. Keep almost dry in winter. Rainwater is better than tap water.",
+    "sunlight": "Bright light. Indoors, bright indirect light; outdoors it tolerates full sun, and more sun deepens the leaf colour.",
+    "notes": "Rosette-forming succulent for a gritty, fast-draining mix. Not frost-hardy: keep above about 10 °C. New plants grow easily from offsets or leaf cuttings.",
+    "sources": [
+      "https://www.rhs.org.uk/plants/echeveria",
+      "https://plants.ces.ncsu.edu/plants/echeveria/"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "safe",
+        "text": "Listed as non-toxic to dogs and cats."
+      },
+      "children": {
+        "level": "unknown",
+        "text": "No poison warning found, but we could not confirm it. Don't let children eat it."
+      },
+      "sources": [
+        "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/blue-echeveria",
+        "https://plants.ces.ncsu.edu/plants/echeveria/"
+      ]
+    },
+    "oxygen": {
+      "level": "lower",
+      "text": "Grows slowly, so it makes less. It takes in carbon dioxide at night, but makes its oxygen in daylight.",
+      "basis": "estimate",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Crassulacean_acid_metabolism"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Potting soil",
+          "percent": 34
+        },
+        {
+          "name": "Coarse sand",
+          "percent": 33
+        },
+        {
+          "name": "Perlite",
+          "percent": 33
+        }
+      ],
+      "soil_note": "A general succulent mix, the same as for aloe.",
+      "fertilizer": "We found no firm advice for this plant. It is fine to start without any.",
+      "pests": "Few problems.",
+      "treatment": "Pick pests off by hand. Soap sprays can spoil the waxy blue leaves.",
+      "sources": [
+        "https://extension.psu.edu/aloe-a-hardy-houseplant",
+        "https://plants.ces.ncsu.edu/plants/echeveria/",
+        "https://hgic.clemson.edu/factsheet/insecticidal-soaps-for-garden-pest-control/"
+      ]
+    },
+    "color": "#6fb0c0"
+  },
+  "mirabilis_jalapa": {
+    "display_name": "Mirabilis Jalapa",
+    "scientific_name": "Mirabilis jalapa (four o'clock flower)",
+    "watering": "Keep the soil moist but well drained; avoid overwatering, which can cause root rot.",
+    "sunlight": "Prefers full sun; tolerates partial shade.",
+    "notes": "Flowers open in the late afternoon (hence \"four o'clock\"). The roots and seeds are toxic if eaten, and handling the roots can irritate skin. Keep away from children and pets.",
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/mirabilis-jalapa/",
+      "https://hort.extension.wisc.edu/articles/four-oclocks-mirabilis-jalapa/"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "caution",
+        "text": "We found no pet listing, but the roots and seeds are poisonous. Keep pets away."
+      },
+      "children": {
+        "level": "toxic",
+        "text": "The roots and seeds are poisonous if eaten. Touching the roots can irritate skin."
+      },
+      "sources": [
+        "https://plants.ces.ncsu.edu/plants/mirabilis-jalapa/",
+        "https://hort.extension.wisc.edu/articles/four-oclocks-mirabilis-jalapa/"
+      ]
+    },
+    "oxygen": {
+      "level": "medium",
+      "text": "Makes oxygen in daylight. More light and more leaves mean more oxygen.",
+      "basis": "estimate",
+      "sources": [
+        "https://swyg.nmsu.edu/2002/092802.html"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Garden soil",
+          "percent": 34
+        },
+        {
+          "name": "Cocopeat",
+          "percent": 33
+        },
+        {
+          "name": "Vermicompost",
+          "percent": 33
+        }
+      ],
+      "soil_note": "A general mix for potted plants. We found no exact recipe for this one.",
+      "fertilizer": "A little plant food now and then while it is growing.",
+      "pests": "Very few pests.",
+      "treatment": "Wash them off with water. If they come back, use insecticidal soap or neem oil.",
+      "sources": [
+        "https://www.ugaoo.com/blogs/gardening-basics/how-to-make-potting-soil",
+        "https://hort.extension.wisc.edu/articles/four-oclocks-mirabilis-jalapa/",
+        "https://hgic.clemson.edu/factsheet/less-toxic-insecticides/"
+      ]
+    },
+    "color": "#d9429c"
+  },
+  "rain_lily": {
+    "display_name": "Rain Lily",
+    "scientific_name": "Zephyranthes spp.",
+    "watering": "Very drought tolerant. Flowering is encouraged by alternating wet and dry spells; avoid waterlogged soil.",
+    "sunlight": "Full sun to partial shade.",
+    "notes": "Grows from bulbs and typically flowers a few days after a soaking rain that follows a dry period. Divide container-grown clumps about every 4 years. All parts, including the bulbs, are toxic if eaten.",
+    "sources": [
+      "https://edis.ifas.ufl.edu/publication/FP621/pdf",
+      "https://hort.extension.wisc.edu/articles/pink-rain-lily-zephyranthes-grandiflora/"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "caution",
+        "text": "Sources disagree: one lists a rain lily as non-toxic, another says all parts are poisonous. Keep pets away."
+      },
+      "children": {
+        "level": "toxic",
+        "text": "All parts, mainly the bulbs, can be poisonous if eaten."
+      },
+      "sources": [
+        "https://hort.extension.wisc.edu/articles/pink-rain-lily-zephyranthes-grandiflora/",
+        "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/prairie-lily"
+      ]
+    },
+    "oxygen": {
+      "level": "lower",
+      "text": "A small plant with thin leaves, so it makes only a little. Works in daylight.",
+      "basis": "estimate",
+      "sources": [
+        "https://swyg.nmsu.edu/2002/092802.html"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Cocopeat",
+          "percent": 40
+        },
+        {
+          "name": "Vermicompost",
+          "percent": 30
+        },
+        {
+          "name": "River sand",
+          "percent": 20
+        },
+        {
+          "name": "Neem cake",
+          "percent": 10
+        }
+      ],
+      "soil_note": "A general mix for pots that drains well. We found no exact recipe for this one.",
+      "fertilizer": "Regular plant food while it is growing helps it flower.",
+      "pests": "Usually healthy. Sometimes maggots in the bulb or insects that chew the leaves.",
+      "treatment": "Pick chewing insects off by hand, and throw away soft or rotten bulbs.",
+      "sources": [
+        "https://www.organicmandya.com/farming/kitchen-garden/kitchen-garden-soil-mix/",
+        "https://hort.extension.wisc.edu/articles/pink-rain-lily-zephyranthes-grandiflora/",
+        "https://edis.ifas.ufl.edu/publication/FP621/pdf"
+      ]
+    },
+    "color": "#f1ead9"
+  },
+  "zinnia_elegans": {
+    "display_name": "Zinnia",
+    "scientific_name": "Zinnia elegans",
+    "watering": "About 2.5 cm (1 inch) of water a week, at the base of the plant; keep the leaves dry.",
+    "sunlight": "Full sun, at least 6 hours a day.",
+    "notes": "Space plants for good air flow to prevent powdery mildew. Remove or cut faded flowers to keep it blooming until frost.",
+    "sources": [
+      "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "safe",
+        "text": "Listed as non-toxic to dogs and cats."
+      },
+      "children": {
+        "level": "unknown",
+        "text": "No poison warning found, but we could not confirm it. Don't let children eat it."
+      },
+      "sources": [
+        "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/zinnia",
+        "https://plants.ces.ncsu.edu/plants/zinnia-elegans/"
+      ]
+    },
+    "oxygen": {
+      "level": "medium",
+      "text": "Makes oxygen in daylight. More light and more leaves mean more oxygen.",
+      "basis": "estimate",
+      "sources": [
+        "https://swyg.nmsu.edu/2002/092802.html"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Garden soil",
+          "percent": 34
+        },
+        {
+          "name": "Cocopeat",
+          "percent": 33
+        },
+        {
+          "name": "Vermicompost",
+          "percent": 33
+        }
+      ],
+      "soil_note": "A general mix for potted plants. We found no exact recipe for this one.",
+      "fertilizer": "Rich soil matters most. The vermicompost in the mix already feeds it.",
+      "pests": "Aphids, spider mites and whiteflies.",
+      "treatment": "Spray them off with strong water. If they come back, use insecticidal soap.",
+      "sources": [
+        "https://www.ugaoo.com/blogs/gardening-basics/how-to-make-potting-soil",
+        "https://hgic.clemson.edu/factsheet/zinnia-insect-pests-diseases/",
+        "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/"
+      ]
+    },
+    "color": "#ff8f9f"
+  },
+  "alovera": {
+    "display_name": "Aloe Vera",
+    "scientific_name": "Aloe vera (syn. Aloe barbadensis)",
+    "watering": "Water thoroughly, then let the soil dry out completely before watering again; water less in winter. Err on the dry side.",
+    "sunlight": "Bright light, such as a sunny window. Too little light makes it weak and leggy.",
+    "notes": "Succulent: use fast-draining cactus/sandy soil and a pot with drainage holes. Overwatering is the most common cause of rot. Watch for mealybugs.",
+    "sources": [
+      "https://extension.psu.edu/aloe-a-hardy-houseplant",
+      "https://extension.sdstate.edu/aloe-vera-houseplant-how",
+      "https://plants.ces.ncsu.edu/plants/all/aloe-vera/"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "toxic",
+        "text": "Toxic to dogs and cats if eaten."
+      },
+      "children": {
+        "level": "caution",
+        "text": "Can upset the stomach if eaten, and the sap can irritate skin."
+      },
+      "sources": [
+        "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/aloe",
+        "https://extension.sdstate.edu/aloe-vera-houseplant-how",
+        "https://plants.ces.ncsu.edu/plants/all/aloe-vera/"
+      ]
+    },
+    "oxygen": {
+      "level": "lower",
+      "text": "Grows slowly, so it makes less. It takes in carbon dioxide at night, but makes its oxygen in daylight.",
+      "basis": "estimate",
+      "sources": [
+        "https://biology.as.miami.edu/_assets/pdf/sternberg-lab/cam-plants.pdf",
+        "https://en.wikipedia.org/wiki/Crassulacean_acid_metabolism"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Potting soil",
+          "percent": 34
+        },
+        {
+          "name": "Coarse sand",
+          "percent": 33
+        },
+        {
+          "name": "Perlite",
+          "percent": 33
+        }
+      ],
+      "soil_note": "A mix made for aloe.",
+      "fertilizer": "Usually not needed.",
+      "pests": "Mealybugs (white fluff), scale (small brown bumps) and mites.",
+      "treatment": "Use insecticidal soap on mealybugs.",
+      "sources": [
+        "https://extension.psu.edu/aloe-a-hardy-houseplant",
+        "https://extension.sdstate.edu/aloe-vera-houseplant-how"
+      ]
+    },
+    "color": "#6fbf8b"
+  },
+  "bamboo": {
+    "display_name": "Bamboo",
+    "scientific_name": "Bambusoideae (true bamboos; many species)",
+    "watering": "Water regularly and generously in the first year after planting; after that, water mainly during dry spells. Likes moist but well-drained soil.",
+    "sunlight": "Full sun gives the fastest growth; some bamboos tolerate shade.",
+    "notes": "Running bamboos spread by underground rhizomes: grow them in containers or behind a root barrier about 75 cm (30 in) deep that sticks out 7.5 cm above the soil, and cut escaping rhizomes yearly.",
+    "sources": [
+      "https://www.rhs.org.uk/plants/types/grasses/bamboo/growing-guide"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "safe",
+        "text": "True bamboo is listed as non-toxic to dogs and cats. \"Heavenly bamboo\" is a different plant and is toxic."
+      },
+      "children": {
+        "level": "unknown",
+        "text": "No poison warning found, but we could not confirm it. Don't let children eat it."
+      },
+      "sources": [
+        "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/bamboo"
+      ]
+    },
+    "oxygen": {
+      "level": "higher",
+      "text": "Tall and leafy, so it makes more than a small pot plant. Works in daylight.",
+      "basis": "estimate",
+      "sources": [
+        "https://swyg.nmsu.edu/2002/092802.html"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Garden soil",
+          "percent": 34
+        },
+        {
+          "name": "Cocopeat",
+          "percent": 33
+        },
+        {
+          "name": "Vermicompost",
+          "percent": 33
+        }
+      ],
+      "soil_note": "A general mix for potted plants. We found no exact recipe for this one.",
+      "fertilizer": "In pots, give a general liquid plant food from spring to autumn.",
+      "pests": "Bamboo aphids (tiny insects on the leaves).",
+      "treatment": "Wash them off with water. If they come back, use insecticidal soap or neem oil.",
+      "sources": [
+        "https://www.ugaoo.com/blogs/gardening-basics/how-to-make-potting-soil",
+        "https://www.rhs.org.uk/plants/types/grasses/bamboo/growing-guide",
+        "https://hgic.clemson.edu/factsheet/less-toxic-insecticides/"
+      ]
+    },
+    "color": "#86b13c"
+  },
+  "geranium": {
+    "display_name": "Geranium",
+    "scientific_name": "Pelargonium × hortorum (zonal / garden geranium)",
+    "watering": "Water regularly, letting the soil dry between waterings; avoid soggy soil. Needs well-drained soil.",
+    "sunlight": "Full sun, at least 4 hours of direct sun a day; light shade during the hottest part of the day helps.",
+    "notes": "Promptly remove faded flower stems for more blooms, and pinch stems to keep plants bushy. Grey mould (botrytis) is common in cool, damp weather.",
+    "sources": [
+      "https://hgic.clemson.edu/factsheet/geranium/",
+      "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a537",
+      "https://plants.ces.ncsu.edu/plants/pelargonium-x-hybridum/"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "toxic",
+        "text": "Toxic to dogs and cats if eaten."
+      },
+      "children": {
+        "level": "caution",
+        "text": "Mildly poisonous if eaten, and can irritate skin."
+      },
+      "sources": [
+        "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/geranium",
+        "https://plants.ces.ncsu.edu/plants/pelargonium-x-hybridum/"
+      ]
+    },
+    "oxygen": {
+      "level": "medium",
+      "text": "A measured garden geranium was mid-range: less than hibiscus. Works in daylight.",
+      "basis": "measured",
+      "sources": [
+        "https://www.mdpi.com/2223-7747/13/19/2831"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Cocopeat",
+          "percent": 40
+        },
+        {
+          "name": "Vermicompost",
+          "percent": 30
+        },
+        {
+          "name": "River sand",
+          "percent": 20
+        },
+        {
+          "name": "Neem cake",
+          "percent": 10
+        }
+      ],
+      "soil_note": "A general mix for pots that drains well. We found no exact recipe for this one.",
+      "fertilizer": "Plant food mixed in water, every 4 to 6 weeks while it is growing.",
+      "pests": "Aphids, caterpillars, mites and whiteflies.",
+      "treatment": "Wash them off with water. Test insecticidal soap on one leaf first, because geraniums can be sensitive to it.",
+      "sources": [
+        "https://www.organicmandya.com/farming/kitchen-garden/kitchen-garden-soil-mix/",
+        "https://hgic.clemson.edu/factsheet/geranium/",
+        "https://hgic.clemson.edu/factsheet/insecticidal-soaps-for-garden-pest-control/"
+      ]
+    },
+    "color": "#f0503f"
+  },
+  "indian_borage": {
+    "display_name": "Indian Borage",
+    "scientific_name": "Plectranthus amboinicus (syn. Coleus amboinicus)",
+    "watering": "Water when the top 2–3 cm of soil is dry; it tolerates short dry spells but rots if kept too wet.",
+    "sunlight": "Bright light including a few hours of direct sun; in shade it becomes leggy and less fragrant.",
+    "notes": "Semi-succulent aromatic herb (also called Cuban oregano), not a true borage. Very easy to grow from stem cuttings in water or moist soil.",
+    "sources": [
+      "https://www.rhs.org.uk/plants/117884/plectranthus-amboinicus/details",
+      "https://gardenerspath.com/plants/herbs/grow-cuban-oregano"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "toxic",
+        "text": "Toxic to dogs and cats if eaten."
+      },
+      "children": {
+        "level": "safe",
+        "text": "The leaves are edible and are used as a kitchen herb."
+      },
+      "sources": [
+        "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/indian-borage",
+        "https://plants.ces.ncsu.edu/plants/coleus-amboinicus/"
+      ]
+    },
+    "oxygen": {
+      "level": "medium",
+      "text": "Makes oxygen in daylight. More light and more leaves mean more oxygen.",
+      "basis": "estimate",
+      "sources": [
+        "https://swyg.nmsu.edu/2002/092802.html",
+        "https://publish.csiro.au/fp/FP20127"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Cocopeat",
+          "percent": 40
+        },
+        {
+          "name": "Vermicompost",
+          "percent": 30
+        },
+        {
+          "name": "River sand",
+          "percent": 20
+        },
+        {
+          "name": "Neem cake",
+          "percent": 10
+        }
+      ],
+      "soil_note": "A general mix for pots that drains well. We found no exact recipe for this one.",
+      "fertilizer": "A balanced slow-release plant food every 3 to 4 weeks in spring and summer.",
+      "pests": "Spider mites (fine webs) and mealybugs (white fluff).",
+      "treatment": "Wash them off with water, then use insecticidal soap or neem oil.",
+      "sources": [
+        "https://www.organicmandya.com/farming/kitchen-garden/kitchen-garden-soil-mix/",
+        "https://gardenerspath.com/plants/herbs/grow-cuban-oregano",
+        "https://plants.ces.ncsu.edu/plants/coleus-amboinicus/"
+      ]
+    },
+    "color": "#3f9a5f"
+  },
+  "insulin_plant": {
+    "display_name": "Insulin Plant",
+    "scientific_name": "Costus igneus (syn. Chamaecostus cuspidatus)",
+    "watering": "Keep the soil moist; it likes fertile soil with plenty of moisture.",
+    "sunlight": "Part shade to part sun.",
+    "notes": "Spiral ginger with orange flowers. Its leaves are used in folk remedies for blood sugar, but this is not proven and is not a substitute for diabetes treatment.",
+    "sources": [
+      "https://edis.ifas.ufl.edu/publication/FP151/pdf"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "unknown",
+        "text": "We found no reliable safety check for pets."
+      },
+      "children": {
+        "level": "unknown",
+        "text": "We found no reliable safety check. Never use the leaves as medicine without asking a doctor."
+      },
+      "sources": [
+        "https://plantiary.com/plant/chamaecostus-cuspidatus_1184.html"
+      ]
+    },
+    "oxygen": {
+      "level": "medium",
+      "text": "Makes oxygen in daylight. More light and more leaves mean more oxygen.",
+      "basis": "estimate",
+      "sources": [
+        "https://swyg.nmsu.edu/2002/092802.html"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Garden soil",
+          "percent": 34
+        },
+        {
+          "name": "Cocopeat",
+          "percent": 33
+        },
+        {
+          "name": "Vermicompost",
+          "percent": 33
+        }
+      ],
+      "soil_note": "A general mix for potted plants. We found no exact recipe for this one.",
+      "fertilizer": "A balanced plant food about once a month, from spring to autumn.",
+      "pests": "Usually healthy. Sometimes mites or mealybugs (white fluff).",
+      "treatment": "Wash them off with water. If they come back, use insecticidal soap or neem oil.",
+      "sources": [
+        "https://www.ugaoo.com/blogs/gardening-basics/how-to-make-potting-soil",
+        "https://plantiary.com/plant/chamaecostus-cuspidatus_1184.html",
+        "https://edis.ifas.ufl.edu/publication/FP151/pdf",
+        "https://hgic.clemson.edu/factsheet/less-toxic-insecticides/"
+      ]
+    },
+    "color": "#f28f3b"
+  },
+  "song_of_india_draceana_reflexa": {
+    "display_name": "Song of India",
+    "scientific_name": "Dracaena reflexa 'Song of India'",
+    "watering": "Water when the top few centimetres of soil are dry; avoid overwatering. Use filtered water or rainwater if possible.",
+    "sunlight": "Bright, indirect light; harsh direct sun can scorch the leaves.",
+    "notes": "Brown leaf tips are usually caused by fluoride in tap water. Toxic to dogs, cats and horses (contains saponins).",
+    "sources": [
+      "https://www.aspca.org/node/5113",
+      "https://ukhouseplants.com/plants/song-of-india-dracaena-reflexa?c=dracaena"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-24",
+    "safety": {
+      "pets": {
+        "level": "toxic",
+        "text": "Toxic to dogs and cats if eaten."
+      },
+      "children": {
+        "level": "unknown",
+        "text": "No poison warning found, but we could not confirm it. Don't let children eat it."
+      },
+      "sources": [
+        "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/malaysian-dracaena"
+      ]
+    },
+    "oxygen": {
+      "level": "lower",
+      "text": "Usually kept indoors in softer light, so it makes less. Works in daylight.",
+      "basis": "estimate",
+      "sources": [
+        "https://swyg.nmsu.edu/2002/092802.html"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Garden soil",
+          "percent": 34
+        },
+        {
+          "name": "Cocopeat",
+          "percent": 33
+        },
+        {
+          "name": "Vermicompost",
+          "percent": 33
+        }
+      ],
+      "soil_note": "A general houseplant mix. We found no exact recipe for this one.",
+      "fertilizer": "Liquid houseplant food once a month in spring and summer.",
+      "pests": "Scale (small brown bumps) and mites.",
+      "treatment": "Wash them off with water. If they come back, use insecticidal soap or neem oil.",
+      "sources": [
+        "https://www.ugaoo.com/blogs/gardening-basics/how-to-make-potting-soil",
+        "https://hgic.clemson.edu/factsheet/dracaena/",
+        "https://hgic.clemson.edu/factsheet/less-toxic-insecticides/"
+      ]
+    },
+    "color": "#cfdc72"
+  },
+  "gold_croton": {
+    "display_name": "Gold Croton",
+    "scientific_name": "Codiaeum variegatum",
+    "watering": "Water well from spring to autumn and much less in winter. Drooping new leaves mean it is thirsty.",
+    "sunlight": "Full sun to partial shade. Bright light keeps the yellow spots strong; too much shade can make lower leaves drop.",
+    "notes": "Colourful evergreen shrub that likes humid air. The sap can irritate skin and stains clothes for good, so wear gloves when cutting it.",
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/codiaeum-variegatum/",
+      "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/crotons"
+    ],
+    "verified": true,
+    "safety": {
+      "pets": {
+        "level": "toxic",
+        "text": "Mildly toxic to dogs and cats: can cause drooling, vomiting or diarrhoea."
+      },
+      "children": {
+        "level": "caution",
+        "text": "Harmful if a lot is eaten. The sap can irritate skin and eyes."
+      },
+      "sources": [
+        "https://www.petpoisonhelpline.com/poison/croton/",
+        "https://www.petpoisonhelpline.com/poison/miniature-croton/",
+        "https://plants.ces.ncsu.edu/plants/codiaeum-variegatum/"
+      ]
+    },
+    "oxygen": {
+      "level": "medium",
+      "text": "Makes oxygen in daylight. More light and more leaves mean more oxygen.",
+      "basis": "estimate",
+      "sources": [
+        "https://swyg.nmsu.edu/2002/092802.html"
+      ]
+    },
+    "grow": {
+      "soil": [
+        {
+          "name": "Cocopeat",
+          "percent": 40
+        },
+        {
+          "name": "Vermicompost",
+          "percent": 30
+        },
+        {
+          "name": "River sand",
+          "percent": 20
+        },
+        {
+          "name": "Neem cake",
+          "percent": 10
+        }
+      ],
+      "soil_note": "A general mix for pots that drains well. We found no exact recipe for this one.",
+      "fertilizer": "We found no firm advice for this plant. The vermicompost in the mix is enough to start.",
+      "pests": "Usually healthy. Sometimes mealybugs, scale, mites or thrips.",
+      "treatment": "Take the plant outside into the shade and wash the leaves with water.",
+      "sources": [
+        "https://www.organicmandya.com/farming/kitchen-garden/kitchen-garden-soil-mix/",
+        "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/crotons",
+        "https://plants.ces.ncsu.edu/plants/codiaeum-variegatum/"
+      ]
+    },
+    "verified_on": "2026-12-24",
+    "color": "#e0c52e"
+  }
+}

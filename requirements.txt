@@ -1,0 +1,34 @@
+# LeafLens - tested with Python 3.11 (works with 3.9-3.12, NOT 3.13).
+# TensorFlow 2.16.2 and PyTorch 2.2.2 are the last versions that support
+# Intel Macs, and they need NumPy 1.x. They also install fine on Windows,
+# Linux and Apple Silicon Macs.
+
+# Core
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+opencv-python==4.10.0.84
+pillow==13.0.0
+pillow-heif==1.9.0          # reads iPhone (HEIC) photos
+pyyaml==6.0.3
+scikit-learn==1.9.1
+matplotlib==3.11.2
+
+# Model A: Keras transfer learning
+tensorflow==2.16.2
+keras==3.6.0
+
+# Model B: YOLOv8 classification
+torch==2.2.2
+torchvision==0.17.2
+ultralytics==8.3.253
+
+# API
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+python-multipart==0.0.33
+
+# Tests
+pytest==9.2.0
+httpx==0.28.1
+
+# Optional: ONNX export of the Keras model ->  pip install tf2onnx onnx

@@ -6,7 +6,7 @@ REVA University · RIO programme
 Upload a plant photo and LeafLens tells you its name, how sure it is, and how to
 care for it. If it isn't sure, it says so instead of guessing.
 
-**Try it online:** https://priyeshdarvin803-svg.github.io/LeafLens/
+**Try it online:** https://yuvarajukarthik.github.io/LeafLens/
 (nothing to install; your photos stay on your device)
 
 ## Start the app on your computer
